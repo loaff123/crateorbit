@@ -1,0 +1,1 @@
+{"days":2,"sites":[{"name":"West","wash":[10,10],"delay":1,"fee":2},{"name":"East","wash":[10,10],"delay":1,"fee":2}],"lanes":[],"trips":[[0,1,1,3,4]]}

@@ -1,0 +1,95 @@
+{
+  "price": 8,
+  "status": "optimal",
+  "deficit": 0,
+  "index": 1,
+  "fleet": 110,
+  "operating": 799,
+  "extra": 0,
+  "total": "1679",
+  "inventory": [
+    {
+      "trip": 34,
+      "wash": 29,
+      "lane": 33,
+      "C": 2,
+      "D": 12
+    },
+    {
+      "trip": 42,
+      "wash": 38,
+      "lane": 10,
+      "C": 16,
+      "D": 4
+    },
+    {
+      "trip": 48,
+      "wash": 34,
+      "lane": 18,
+      "C": 8,
+      "D": 2
+    },
+    {
+      "trip": 48,
+      "wash": 20,
+      "lane": 10,
+      "C": 16,
+      "D": 16
+    },
+    {
+      "trip": 52,
+      "wash": 27,
+      "lane": 2,
+      "C": 10,
+      "D": 19
+    },
+    {
+      "trip": 36,
+      "wash": 45,
+      "lane": 12,
+      "C": 0,
+      "D": 17
+    },
+    {
+      "trip": 24,
+      "wash": 18,
+      "lane": 5,
+      "C": 31,
+      "D": 32
+    }
+  ],
+  "openingBatches": 11,
+  "switches": [
+    [
+      7,
+      1
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      16,
+      1
+    ]
+  ],
+  "choices": [
+    {
+      "fleet": 120,
+      "operating": 729
+    },
+    {
+      "fleet": 110,
+      "operating": 799
+    },
+    {
+      "fleet": 100,
+      "operating": 889
+    },
+    {
+      "fleet": 98,
+      "operating": 921
+    }
+  ],
+  "extraStarts": []
+}

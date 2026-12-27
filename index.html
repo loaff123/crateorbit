@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>CrateOrbit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="bar">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+<path fill="#dcfd82" d="M3 12 20 3 37 12 20 21ZM3 15 18 23 18 38 3 30Z"/>
+<path fill="#a69aff" d="M22 23 37 15 37 30 22 38Z"/>
+<path stroke="#242338" stroke-width="2" d="M7 22 14 26M26 26 33 22"/>
+</svg>
+<b>CrateOrbit</b><span class="caption" data-zh="循环包装调度">Returnable packaging</span>
+<button id="lang">简体中文</button>
+</div></header>
+<main>
+<div class="intro row">
+<div><h1 data-zh="周转箱要备多少？">How many crates do you need?</h1>
+<p id="context"></p></div>
+<div class="flex"><label><span class="sr" data-zh="选择日历">Calendar</span><select id="sample">
+<option value="orchard" data-zh="果园配送">Orchard network</option>
+<option value="short" data-zh="清洗瓶颈">Wash bottleneck</option>
+<option value="stranded" data-zh="单向运输">One-way route</option>
+<option value="overnight" data-zh="跨两个周期">Two cycles away</option>
+<option value="custom" disabled data-zh="自定义">Custom calendar</option>
+</select></label>
+<button id="edit" class="primary" data-zh="编辑日历">Edit calendar</button>
+</div></div>
+<section id="warning" class="card" hidden>
+<h2 id="problem"></h2><p id="reason"></p><p id="gap"></p><p id="advice"></p>
+<button id="applyRepair" data-zh="复制并加入建议洗位">Copy with extra wash slots</button>
+<details><summary data-zh="检查瓶颈">Inspect cut</summary><div id="cut"></div></details>
+</section>
+<div id="live" aria-live="polite" class="sr"></div>
+<div id="dashboard">
+<div class="layout">
+<section class="card cost">
+<h2 data-zh="每周期租金">Rental per cycle</h2>
+<div class="row entry"><label for="price" data-zh="每箱计价单位">Units per crate</label>
+<input id="price" type="number" min="0" max="1000000000" required value="8"></div>
+<label><span class="sr" data-zh="调节租金">Change rent</span><input type="range" min="0" max="24" value="8" id="slider"></label>
+<div id="metrics">
+<div class="row"><span id="fleetTitle"></span><strong id="fleet"></strong></div>
+<div class="row"><span data-zh="运营费">Operations</span><b id="op"></b></div>
+<div class="row"><span data-zh="租箱费">Rental</span><b id="rent"></b></div>
+<div class="row sum"><span data-zh="周期总费用">Cycle cost</span><b id="total"></b></div>
+</div>
+<p id="delta"></p>
+</section>
+<section class="card chart">
+<div class="row"><h2 data-zh="每天的箱子在哪里？">Where the crates are</h2><span class="badge" id="check"></span></div>
+<div id="legend" class="flex"></div>
+<div id="bars"></div>
+<div id="detail" class="flex"></div>
+<p data-zh="选择一天查看当天决策。图中数量包含前几个周期尚未返回的箱子。" >Select a numbered day to inspect its decisions. Counts include crates still away from earlier cycles.</p>
+</section>
+</div>
+<section class="card" id="curve">
+<div class="row"><h2 data-zh="租金改变时的最优方案">When the best plan changes</h2>
+<span class="note" data-zh="起点含等号，费用相同时选箱量较小的方案。">Intervals include the lower price. Ties go to fewer crates.</span></div>
+<div id="plans"></div>
+</section>
+</div>
+<section class="card">
+<div class="row"><h2 id="dayHeading"></h2><div class="flex"><button id="prev" data-zh="前一天">Previous day</button><button id="next" data-zh="后一天">Next day</button></div></div>
+<p id="dayHelp"></p>
+<form id="capacity">
+<label><span data-zh="站点">Depot</span> <select id="site"></select></label>
+<label><span data-zh="当天可开洗箱数">Wash starts available</span> <input id="limit" type="number" min="0" max="50000000" required></label>
+<button id="replan" data-zh="重新规划">Replan</button>
+</form>
+<div id="operations">
+<details id="start">
+<summary data-zh="第一天交接清单">Day one handover</summary>
+<p id="carry"></p>
+<div id="initial"></div>
+<p data-zh="计划假定上个周期已按同一方案运行。切换方案时请先核对库存和在途批次。完整明细见 inventory.json。">The same plan must already be running in the previous cycle. Reconcile stock and open batches before switching. See inventory.json for every batch.</p>
+</details>
+<div tabindex="0" class="scroll" role="region" aria-labelledby="dayHeading">
+<table><thead><tr>
+<th data-zh="动作">Action</th><th data-zh="出发地">From</th><th data-zh="目的地">To</th>
+<th data-zh="箱数">Crates</th><th data-zh="到达日">Arrival</th><th data-zh="费用">Cost</th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+<p data-zh="到达日按周期内第几天表示，括号内是跨越的周期数。C 代表净箱，D 代表待洗箱。发货后返回的是待洗箱。">Arrival is the day within a cycle. Parentheses count cycles crossed. C is clean and D is dirty. Dispatched crates return dirty.</p>
+</div>
+</section>
+<footer>
+<div class="flex"><b data-zh="下载">Download</b><button id="calendar">calendar.json</button><button id="schedule">schedule.csv</button><button id="inventory">inventory.json</button><button id="proof">proof.json</button></div>
+<p data-zh="示例为模拟数据，费用单位自定。假设周期重复、运期固定、无损耗。文件在浏览器内处理。刷新或切换日历会清空修改。">Synthetic examples in arbitrary cost units. Fixed delays, repeating calendar and no losses. Files stay in your browser. Reloading or changing calendars clears edits.</p>
+<a href="https://github.com/loaff123/crateorbit" data-zh="模型、输入格式和独立复核">Model, data format and independent checks</a>
+</footer></main>
+<dialog id="editor" aria-labelledby="title">
+<div class="row"><h2 id="title" data-zh="编辑周期日历">Edit a repeating calendar</h2><button id="close" data-zh="取消">Cancel</button></div>
+<p data-zh="JSON 中站点和天数从 0 开始，网页和 CSV 从 1 开始。发货记录依次为起点、归还站、发货日、归还耗时、箱数。">JSON uses zero-based sites and days. The page and CSV start at one. Trips give origin, return depot, departure day, delay and quantity.</p>
+<label><span data-zh="导入 JSON">Load JSON</span> <input type="file" id="file" accept=".json"></label>
+<label><span class="sr">JSON</span><textarea id="raw" spellcheck="false"></textarea></label>
+<div role="alert" id="error"></div><button id="apply" class="primary" data-zh="应用并计算">Apply and solve</button>
+</dialog>
+<dialog id="pending" aria-labelledby="working"><h2 id="working" data-zh="正在计算并核验调度">Solving and verifying schedules</h2><p id="steps"></p><button id="stop" data-zh="取消">Cancel</button></dialog>
+</body></html>

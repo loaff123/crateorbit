@@ -1,0 +1,1 @@
+{"blocked": 33, "daily_headcounts": 9621, "examples": 4, "feasible": 115, "generated": 144, "linear_programs": 2274, "price_checks": 874, "rejected": ["fleet", "repair", "switch"], "repairable": 22, "seed": 947031, "still_blocked": 11, "switches": 167}
