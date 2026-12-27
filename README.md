@@ -1,6 +1,6 @@
 # CrateOrbit
 
-[简体中文](#简体中文)
+[Open the planner](https://loaff123.github.io/crateorbit/) · [简体中文](#简体中文)
 
 A seven-day produce network can run with 98 crates. At a rental of 8 units per crate per week, it costs less to keep **110**. The extra stock buys time to use cheaper washing and transfers. The modelled weekly total falls from 1,705 to 1,679.
 
